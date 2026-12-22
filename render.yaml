@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kissan-sarthi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --no-control-socket --bind 0.0.0.0:$PORT --workers 1 --timeout 180 app:app
+    healthCheckPath: /ping
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RAPIDAPI_KEY
+        sync: false

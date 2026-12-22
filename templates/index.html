@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kissan Sarthi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2">
+    <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/watermark.jpg') }}">
+    <!-- Phosphor Icons for modern UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-plant"></i>
+                <span data-i18n="appName">Kissan Sarthi</span>
+            </div>
+            <ul class="nav-links">
+                <div style="padding: 0 1.5rem 1rem 1.5rem;">
+                    <select id="global-language" class="language-select" style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; background: #ffffff; border: 1px solid #e2e8f0; color: #1e293b; font-weight: 500; cursor: pointer; outline: none; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                    </select>
+                </div>
+                <li class="active" data-target="home-section"><a href="#"><i class="ph ph-house"></i> <span data-i18n="navHome">Home Page</span></a></li>
+                <li data-target="disease-section"><a href="#"><i class="ph ph-scan"></i> <span data-i18n="navDisease">Disease Recognition</span></a></li>
+                <li data-target="assistant-section"><a href="#"><i class="ph ph-robot"></i> <span data-i18n="navAssistant">AI Assistant</span></a></li>
+                <li data-target="weather-section"><a href="#"><i class="ph ph-cloud-sun"></i> <span data-i18n="navWeather">Weather Advisory</span></a></li>
+                <li data-target="guidebook-section"><a href="#"><i class="ph ph-book-open"></i> <span data-i18n="navGuidebook">Crop Guidebook</span></a></li>
+                <li data-target="economics-section"><a href="#"><i class="ph ph-chart-line-up"></i> <span data-i18n="navEconomics">Farming Economics</span></a></li>
+                <li data-target="water-footprint-section"><a href="#"><i class="ph ph-drop"></i> <span data-i18n="navWater">Water Footprint</span></a></li>
+                <li data-target="market-analysis-section"><a href="#"><i class="ph ph-storefront"></i> <span data-i18n="navMarket">Market Analysis</span></a></li>
+                <li data-target="govt-schemes-section"><a href="#"><i class="ph ph-bank"></i> <span data-i18n="navSchemes">Govt Schemes</span></a></li>
+                <li data-target="waste-exchange-section"><a href="#"><i class="ph ph-recycle"></i> <span data-i18n="navWaste">Waste Exchange</span></a></li>
+                <li data-target="soil-health-section"><a href="#"><i class="ph ph-mountains"></i> <span data-i18n="navSoil">Soil Health</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 <span data-i18n="appName">Kissan Sarthi</span></p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Home Section -->
+            <div id="home-section" class="tab-section active">
+                <div class="home-hero">
+                    <img src="{{ url_for('static', filename='images/watermark.jpg') }}" alt="Kissan Sarthi Hero" class="hero-image">
+                    <div class="hero-overlay">
+                        <div style="position: absolute; top: 1.5rem; right: 1.5rem;">
+                            <select id="home-language" class="language-select" style="padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; font-weight: 500; cursor: pointer; outline: none; backdrop-filter: blur(5px);">
+                                <option value="en" style="color: black;">English</option>
+                                <option value="hi" style="color: black;">हिंदी (Hindi)</option>
+                                <option value="pa" style="color: black;">ਪੰਜਾਬੀ (Punjabi)</option>
+                            </select>
+                        </div>
+                        <h1 data-i18n="homeTitle">Welcome to Kissan Sarthi</h1>
+                        <p data-i18n="homeSubtitle">Your complete AI-powered agricultural assistant. Empowering farmers with modern technology for better yields, disease management, and market success.</p>
+                    </div>
+                </div>
+                
+                <h2 style="margin: 2rem 0 1rem; font-size: 1.5rem;" data-i18n="homeFeatures">Our Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card" data-link="disease-section">
+                        <div class="feature-icon"><i class="ph ph-scan"></i></div>
+                        <h3 data-i18n="navDisease">Disease Recognition</h3>
+                        <p data-i18n="featureDiseaseDesc">Upload a leaf photo to get instant organic remedies.</p>
+                    </div>
+                    <div class="feature-card" data-link="assistant-section">
+                        <div class="feature-icon"><i class="ph ph-robot"></i></div>
+                        <h3 data-i18n="navAssistant">AI Assistant</h3>
+                        <p data-i18n="featureAssistantDesc">Chat with our agricultural AI for expert farming advice.</p>
+                    </div>
+                    <div class="feature-card" data-link="weather-section">
+                        <div class="feature-icon"><i class="ph ph-cloud-sun"></i></div>
+                        <h3 data-i18n="navWeather">Weather Advisory</h3>
+                        <p data-i18n="featureWeatherDesc">Get 15-day meteorological forecasts and crop precautions.</p>
+                    </div>
+                    <div class="feature-card" data-link="guidebook-section">
+                        <div class="feature-icon"><i class="ph ph-book-open"></i></div>
+                        <h3 data-i18n="navGuidebook">Crop Guidebook</h3>
+                        <p data-i18n="featureGuideDesc">Generate a complete A-Z farming manual for any crop.</p>
+                    </div>
+                    <div class="feature-card" data-link="economics-section">
+                        <div class="feature-icon"><i class="ph ph-chart-line-up"></i></div>
+                        <h3 data-i18n="navEconomics">Farming Economics</h3>
+                        <p data-i18n="featureEconDesc">Calculate total costs and projected profit for the Indian market.</p>
+                    </div>
+                    <div class="feature-card" data-link="water-footprint-section">
+                        <div class="feature-icon"><i class="ph ph-drop"></i></div>
+                        <h3 data-i18n="navWater">Water Footprint</h3>
+                        <p data-i18n="featureWaterDesc">Calculate exact water requirements for your crops and get irrigation tips.</p>
+                    </div>
+                    <div class="feature-card" data-link="market-analysis-section">
+                        <div class="feature-icon"><i class="ph ph-storefront"></i></div>
+                        <h3 data-i18n="navMarket">Market Analysis</h3>
+                        <p data-i18n="featureMarketDesc">Get live mandi prices, price trends and demand forecasts for your crops.</p>
+                    </div>
+                    <div class="feature-card" data-link="govt-schemes-section">
+                        <div class="feature-icon"><i class="ph ph-bank"></i></div>
+                        <h3 data-i18n="navSchemes">Govt Schemes</h3>
+                        <p data-i18n="featureSchemesDesc">Ask about government subsidies, loans and schemes available for farmers.</p>
+                    </div>
+                    <div class="feature-card" data-link="waste-exchange-section">
+                        <div class="feature-icon"><i class="ph ph-recycle"></i></div>
+                        <h3 data-i18n="navWaste">Crop Waste Exchange</h3>
+                        <p data-i18n="featureWasteDesc">List and discover crop waste for composting, animal feed or biofuel use.</p>
+                    </div>
+                    <div class="feature-card" data-link="soil-health-section">
+                        <div class="feature-icon"><i class="ph ph-mountains"></i></div>
+                        <h3 data-i18n="navSoil">Soil Health</h3>
+                        <p data-i18n="featureSoilDesc">Analyze your soil and get personalized fertilizer and crop recommendations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disease Recognition Section -->
+            <div id="disease-section" class="tab-section">
+                <header>
+                    <h1 data-i18n="diseaseTitle">Disease Recognition</h1>
+                    <p data-i18n="diseaseSubtitle">Upload an image of a plant leaf to detect diseases and get instant organic remedies and fertilizer recommendations.</p>
+                </header>
+
+                <div class="content-wrapper">
+                    <!-- Upload Section -->
+                    <div class="upload-section">
+                        <div class="upload-box" id="drop-zone">
+                            <input type="file" id="file-input" accept="image/jpeg, image/png, image/jpg" hidden>
+                            <div class="upload-content">
+                                <i class="ph ph-upload-simple"></i>
+                                <h3 data-i18n="dragDropText">Drag & Drop your image here</h3>
+                                <p data-i18n="orText">or</p>
+                                <button class="btn-primary" id="browse-btn" data-i18n="browseFilesBtn">Browse Files</button>
+                                <span class="file-hint" data-i18n="supportedImageTypes">Supports: JPG, JPEG, PNG</span>
+                            </div>
+                            <img id="preview-image" style="display: none;" alt="Preview">
+                        </div>
+
+                        <div class="action-bar">
+                            <button class="btn-predict" id="predict-btn" disabled>
+                                <i class="ph ph-magic-wand"></i> <span data-i18n="predictBtn">Predict Disease</span>
+                            </button>
+                            <button class="btn-secondary" id="clear-btn" style="display: none;" data-i18n="clearBtn">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div class="loader-container" id="loader" style="display: none;">
+                        <div class="spinner"></div>
+                        <p data-i18n="loadingPredict">Analyzing plant leaf...</p>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="results-section" id="results" style="display: none;">
+                        <div class="prediction-card" id="prediction-card">
+                            <div class="prediction-header">
+                                <i class="ph ph-check-circle" id="result-icon"></i>
+                                <h2 data-i18n="predictionText">Analysis Result</h2>
+                            </div>
+                            <h3 id="prediction-text">Apple - Healthy</h3>
+                            <!-- Confidence & Severity -->
+                            <div class="confidence-severity-row" id="confidence-severity-row" style="display:none; margin-top:1rem; gap:1rem; flex-wrap:wrap;">
+                                <div class="confidence-badge">
+                                    <i class="ph ph-chart-bar"></i>
+                                    <span><span data-i18n="confidenceLabel">Confidence</span>: <strong id="confidence-value">--</strong>%</span>
+                                    <div class="confidence-bar-wrap"><div class="confidence-bar" id="confidence-bar"></div></div>
+                                </div>
+                                <div class="severity-badge" id="severity-badge">
+                                    <i class="ph ph-warning"></i>
+                                    <span><span data-i18n="severityLabel">Severity</span>: <strong id="severity-value">--</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommendations-grid">
+                            <!-- Remedies -->
+                            <div class="rec-card remedies-card">
+                                <div class="rec-header">
+                                    <i class="ph ph-leaf"></i>
+                                    <h3 data-i18n="remediesText">Organic Remedies</h3>
+                                </div>
+                                <ul id="remedies-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+
+                            <!-- Fertilizers -->
+                            <div class="rec-card fertilizers-card">
+                                <div class="rec-header">
+                                    <i class="ph ph-potted-plant"></i>
+                                    <h3 data-i18n="fertilizersText">Recommended Fertilizers</h3>
+                                </div>
+                                <ul id="fertilizers-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Assistant Section -->
+            <div id="assistant-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1 data-i18n="assistantTitle">AI Farming Assistant</h1>
+                    <p data-i18n="assistantSubtitle">Ask our intelligent bot any farming-related questions, from crop rotation to pest control.</p>
+                </header>
+
+                <div class="chat-container">
+                    <div class="chat-box" id="chat-box">
+                        <div class="chat-message bot">
+                            <div class="avatar"><i class="ph ph-robot"></i></div>
+                            <div class="msg-content" data-i18n="aiGreeting">Hello! I am PlantEase AI, your personal farming assistant. How can I help you today?</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-preview-area" id="chat-preview-area" style="display: none;">
+                        <img id="chat-img-preview" src="" alt="Attachment Preview" data-i18n-alt="attachmentPreview">
+                        <button id="remove-chat-img" class="btn-secondary" title="Remove attachment" data-i18n-title="removeAttachment"><i
+                                class="ph-bold ph-x"></i></button>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="file" id="chat-file-input" accept="image/jpeg, image/png, image/jpg" hidden>
+                        <button id="chat-img-btn" class="btn-icon" title="Attach Image" data-i18n-title="attachImage"><i
+                                class="ph-bold ph-image"></i></button>
+                        <button id="chat-voice-btn" class="btn-icon" title="Voice Input" data-i18n-title="voiceInput"><i
+                                class="ph-bold ph-microphone"></i></button>
+                        <input type="text" id="chat-input"
+                            placeholder="Ask a farming question..." data-i18n-placeholder="chatInputPlaceholder">
+                        <button id="send-btn" class="btn-primary" title="Send" data-i18n-title="sendBtn"><i class="ph-bold ph-paper-plane-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Advisory Section -->
+            <div id="weather-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1 data-i18n="weatherTitle">Weather & Crop Advisory</h1>
+                    <p data-i18n="weatherSubtitle">Get a 15-day forecast and AI-generated farming advice for your location.</p>
+                </header>
+
+                <div class="weather-search">
+                    <div class="search-input-group">
+                        <input type="text" id="location-input" placeholder="Enter City Name..." data-i18n-placeholder="cityInputPlaceholder">
+                        <button id="weather-voice-btn" class="btn-icon" title="Voice Search" data-i18n-title="voiceSearch"><i
+                                class="ph-bold ph-microphone"></i></button>
+                    </div>
+                    <button id="weather-btn" class="btn-primary"><i class="ph-bold ph-magnifying-glass"></i> <span data-i18n="checkWeatherBtn">Check Weather</span></button>
+                </div>
+
+                <div class="loader-container" id="weather-loader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p data-i18n="loadingWeather">Fetching forecast and generating advisory...</p>
+                </div>
+
+                <div class="weather-results" id="weather-results" style="display: none;">
+                    <div class="weather-card">
+                        <div class="w-header">
+                            <i class="ph ph-thermometer"></i>
+                            <h3 data-i18n="currentWeather">Current Weather</h3>
+                        </div>
+                        <div class="w-stats">
+                            <h2 id="w-temp">--°C</h2>
+                            <p id="w-desc">--</p>
+                            <p><span data-i18n="humidityLabel">Humidity</span>: <span id="w-humidity">--</span>%</p>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <h3 data-i18n="forecastTitle">3-Day Forecast</h3>
+                        <div class="forecast-grid" id="forecast-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="advisory-card">
+                        <div class="a-header">
+                            <i class="ph ph-lightbulb"></i>
+                            <h3 data-i18n="cropAdvisoryTitle">AI Crop Advisory</h3>
+                        </div>
+                        <div class="a-content" id="w-advisory">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crop Guidebook Section -->
+            <div id="guidebook-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1 data-i18n="guidebookTitle">Crop Guidebook Generator</h1>
+                    <p data-i18n="guidebookSubtitle">Enter the crop you want to sow and your soil type to generate a detailed, zero-to-hero farming guide that you can download as a PDF.</p>
+                </header>
+
+                <div class="guidebook-search">
+                    <div class="input-row">
+                        <div class="search-input-group">
+                            <input type="text" id="crop-input" placeholder="Crop Name (e.g., Wheat)" data-i18n-placeholder="cropInputPlaceholder">
+                            <button id="crop-voice-btn" class="btn-icon" title="Voice Search" data-i18n-title="voiceSearch"><i class="ph-bold ph-microphone"></i></button>
+                        </div>
+                        <div class="search-input-group">
+                            <input type="text" id="soil-input" placeholder="Soil Type (e.g., Loamy)" data-i18n-placeholder="soilInputPlaceholder">
+                            <button id="soil-voice-btn" class="btn-icon" title="Voice Search" data-i18n-title="voiceSearch"><i class="ph-bold ph-microphone"></i></button>
+                        </div>
+                    </div>
+                    <div class="input-row" style="align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1rem;">
+                        <button id="generate-guide-btn" class="btn-primary" style="flex: 1; justify-content: center;"><i class="ph-bold ph-magic-wand"></i> <span data-i18n="generateGuideBtn">Generate Guidebook</span></button>
+                    </div>
+                </div>
+
+                <div class="loader-container" id="guidebook-loader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p data-i18n="loadingGuidebook">Writing your comprehensive guidebook...</p>
+                </div>
+
+                <div class="guidebook-results" id="guidebook-results" style="display: none;">
+                    <div class="action-bar" style="margin-bottom: 1rem; justify-content: flex-end;">
+                        <button id="download-pdf-btn" class="btn-primary" style="background-color: var(--primary-dark);"><i class="ph-bold ph-download-simple"></i> <span data-i18n="downloadPdfBtn">Download PDF</span></button>
+                    </div>
+                    
+                    <div class="guidebook-document" id="guidebook-document">
+                        <!-- Content will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farming Economics Section -->
+            <div id="economics-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1 data-i18n="economicsTitle">Farming Economics Calculator</h1>
+                    <p data-i18n="economicsSubtitle">Enter your crop and land size to get a detailed estimate of projected costs, revenue, and net profit based on current market trends.</p>
+                </header>
+
+                <div class="economics-search">
+                    <div class="input-row">
+                        <div class="search-input-group">
+                            <input type="text" id="eco-crop-input" placeholder="Crop Name (e.g., Cotton)" data-i18n-placeholder="ecoCropInputPlaceholder">
+                            <button id="eco-crop-voice-btn" class="btn-icon" title="Voice Search" data-i18n-title="voiceSearch"><i class="ph-bold ph-microphone"></i></button>
+                        </div>
+                        <div class="search-input-group" style="flex: 0.5;">
+                            <input type="number" id="eco-size-input" placeholder="Land Size (e.g., 5)" data-i18n-placeholder="ecoSizeInputPlaceholder" min="0.1" step="0.1">
+                        </div>
+                        <select id="eco-unit-select" class="language-select" style="flex: 0.5;">
+                            <option value="Acres">Acres</option>
+                            <option value="Hectares">Hectares</option>
+                        </select>
+                    </div>
+                    <div class="input-row" style="justify-content: flex-end;">
+                        <button id="calculate-eco-btn" class="btn-primary" style="flex: 1; justify-content: center;"><i class="ph-bold ph-calculator"></i> <span data-i18n="calculateEcoBtn">Calculate Economics</span></button>
+                    </div>
+                </div>
+
+                <div class="loader-container" id="economics-loader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p data-i18n="loadingEconomics">Analyzing market trends and calculating costs...</p>
+                </div>
+
+                <div class="economics-results" id="economics-results" style="display: none;">
+                    <div class="action-bar" style="margin-bottom: 1rem; justify-content: flex-end;">
+                        <button id="eco-download-pdf-btn" class="btn-primary" style="background-color: var(--primary-dark);"><i class="ph-bold ph-download-simple"></i> <span data-i18n="downloadPdfBtn">Download PDF</span></button>
+                    </div>
+                    <div class="economics-document" id="economics-document">
+                        <!-- Content will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== WATER FOOTPRINT SECTION ========== -->
+            <div id="water-footprint-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1><i class="ph ph-drop"></i> <span data-i18n="waterTitle">Water Footprint Calculator</span></h1>
+                    <p data-i18n="waterSubtitle">Calculate exact water requirements for your crops and get smart irrigation tips.</p>
+                </header>
+                <div class="new-feature-container">
+                    <div class="new-feature-form">
+                        <h3 data-i18n="basicInformation">Basic Information</h3>
+                        <div class="form-group">
+                            <label data-i18n="cropTypeLabel">Crop Type</label>
+                            <select id="wf-crop">
+                                <option value="" data-i18n="selectCropType">Select Crop Type</option>
+                                <option value="Wheat" data-i18n="cropWheat">Wheat</option>
+                                <option value="Rice" data-i18n="cropRice">Rice</option>
+                                <option value="Maize" data-i18n="cropMaize">Maize</option>
+                                <option value="Sugarcane" data-i18n="cropSugarcane">Sugarcane</option>
+                                <option value="Cotton" data-i18n="cropCotton">Cotton</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="regionStateLabel">Region/State</label>
+                            <select id="wf-region">
+                                <option value="" data-i18n="selectRegion">Select Region</option>
+                                <option value="Punjab" data-i18n="statePunjab">Punjab</option>
+                                <option value="Maharashtra" data-i18n="stateMaharashtra">Maharashtra</option>
+                                <option value="Uttar Pradesh" data-i18n="stateUttarPradesh">Uttar Pradesh</option>
+                                <option value="Karnataka" data-i18n="stateKarnataka">Karnataka</option>
+                                <option value="Bihar" data-i18n="stateBihar">Bihar</option>
+                                <option value="Rajasthan" data-i18n="stateRajasthan">Rajasthan</option>
+                                <option value="Madhya Pradesh" data-i18n="stateMadhyaPradesh">Madhya Pradesh</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="soilTypeLabel">Soil Type</label>
+                            <select id="wf-soil">
+                                <option value="" data-i18n="selectSoilType">Select Soil Type</option>
+                                <option value="Loamy" data-i18n="loamySoil">Loamy Soil</option>
+                                <option value="Sandy" data-i18n="sandySoil">Sandy Soil</option>
+                                <option value="Clayey" data-i18n="clayeySoil">Clayey Soil</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="irrigationMethodLabel">Irrigation Method</label>
+                            <select id="wf-irrigation">
+                                <option value="" data-i18n="selectMethod">Select Method</option>
+                                <option value="Drip" data-i18n="dripIrrigation">Drip Irrigation</option>
+                                <option value="Sprinkler" data-i18n="sprinklerIrrigation">Sprinkler</option>
+                                <option value="Flood" data-i18n="floodIrrigation">Flood Irrigation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="new-feature-form">
+                        <h3 data-i18n="environmentalFactors">Environmental Factors</h3>
+                        <div class="form-group">
+                            <label data-i18n="annualRainfall">Annual Rainfall (mm)</label>
+                            <input type="number" id="wf-rainfall" placeholder="e.g. 800" data-i18n-placeholder="rainfallExample" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="averageTemperature">Average Temperature (°C)</label>
+                            <input type="number" id="wf-temp" placeholder="e.g. 28" data-i18n-placeholder="temperatureExample" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="averageHumidity">Average Humidity (%)</label>
+                            <input type="number" id="wf-humidity" placeholder="e.g. 60" data-i18n-placeholder="humidityExample" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="areaSquareMeters">Area (sq. meters)</label>
+                            <input type="number" id="wf-area" placeholder="e.g. 4000" data-i18n-placeholder="areaExample" min="1">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" id="wf-calculate-btn" style="width:100%; justify-content:center; margin-top:1rem;">
+                    <i class="ph-bold ph-calculator"></i> <span data-i18n="calculateWater">Calculate Water Footprint</span>
+                </button>
+                <div class="loader-container" id="wf-loader" style="display:none;"><div class="spinner"></div><p data-i18n="loadingWater">Calculating water requirements...</p></div>
+                <div id="wf-results" style="display:none;">
+                    <div class="stats-row">
+                        <div class="stat-card"><div class="stat-icon"><i class="ph ph-drop"></i></div><div class="stat-info"><p data-i18n="totalSeasonWater">Total Water (Season)</p><h3 id="wf-total">--</h3></div></div>
+                        <div class="stat-card"><div class="stat-icon"><i class="ph ph-sun"></i></div><div class="stat-info"><p data-i18n="dailyRequirement">Daily Requirement</p><h3 id="wf-daily">--</h3></div></div>
+                        <div class="stat-card"><div class="stat-icon"><i class="ph ph-calendar"></i></div><div class="stat-info"><p data-i18n="weeklyRequirement">Weekly Requirement</p><h3 id="wf-weekly">--</h3></div></div>
+                    </div>
+                    <div class="ai-result-card" id="wf-advisory"></div>
+                </div>
+            </div>
+
+            <!-- ========== MARKET ANALYSIS SECTION ========== -->
+            <div id="market-analysis-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1><i class="ph ph-storefront"></i> <span data-i18n="navMarket">Market Analysis</span></h1>
+                    <p data-i18n="marketSubtitle">Get real-time mandi prices, price trends and demand forecasts for your crops.</p>
+                </header>
+                <div class="market-search-bar">
+                    <div class="search-input-group">
+                        <input type="text" id="ma-crop" placeholder="Enter Crop Name (e.g. Wheat, Rice, Cotton)" data-i18n-placeholder="marketCropPlaceholder">
+                    </div>
+                    <div class="search-input-group">
+                        <input type="text" id="ma-state" placeholder="State/Region (e.g. Punjab)" data-i18n-placeholder="marketStatePlaceholder">
+                    </div>
+                    <button class="btn-primary" id="ma-analyze-btn">
+                        <i class="ph-bold ph-chart-line-up"></i> <span data-i18n="analyzeMarket">Analyze Market</span>
+                    </button>
+                </div>
+                <div class="loader-container" id="ma-loader" style="display:none;"><div class="spinner"></div><p data-i18n="loadingMarket">Fetching market intelligence...</p></div>
+                <div id="ma-results" style="display:none;">
+                    <div class="ai-result-card" id="ma-analysis"></div>
+                </div>
+            </div>
+
+            <!-- ========== GOVERNMENT SCHEMES SECTION ========== -->
+            <div id="govt-schemes-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1><i class="ph ph-bank"></i> <span data-i18n="navSchemes">Government Schemes</span></h1>
+                    <p data-i18n="schemesSubtitle">Discover government subsidies, loans, and support programs available for Indian farmers.</p>
+                </header>
+                <div class="schemes-quick-btns">
+                    <span data-i18n="quickQuestions">Quick Questions:</span>
+                    <button class="scheme-quick-btn" data-q="What is PM-KISAN scheme and how to apply?">PM-KISAN</button>
+                    <button class="scheme-quick-btn" data-q="Soil health card scheme benefits and how to get it" data-i18n="soilHealthCard">Soil Health Card</button>
+                    <button class="scheme-quick-btn" data-q="Pradhan Mantri Fasal Bima Yojana crop insurance details" data-i18n="cropInsurance">Crop Insurance</button>
+                    <button class="scheme-quick-btn" data-q="Kisan Credit Card loan scheme eligibility" data-i18n="kisanCreditCard">Kisan Credit Card</button>
+                    <button class="scheme-quick-btn" data-q="Agricultural subsidies for fertilizers and seeds" data-i18n="subsidies">Subsidies</button>
+                </div>
+                <div class="market-search-bar" style="margin-top:1rem;">
+                    <div class="search-input-group" style="flex:2;">
+                        <input type="text" id="gs-query" placeholder="Ask about any government scheme or subsidy..." data-i18n-placeholder="schemeQueryPlaceholder">
+                    </div>
+                    <div class="search-input-group">
+                        <input type="text" id="gs-state" placeholder="Your State (optional)" data-i18n-placeholder="yourStatePlaceholder">
+                    </div>
+                    <button class="btn-primary" id="gs-ask-btn">
+                        <i class="ph-bold ph-magnifying-glass"></i> <span data-i18n="askBtn">Ask</span>
+                    </button>
+                </div>
+                <div class="loader-container" id="gs-loader" style="display:none;"><div class="spinner"></div><p data-i18n="loadingSchemes">Searching government schemes...</p></div>
+                <div id="gs-results" style="display:none;">
+                    <div class="ai-result-card" id="gs-response"></div>
+                </div>
+            </div>
+
+            <!-- ========== CROP WASTE EXCHANGE SECTION ========== -->
+            <div id="waste-exchange-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1><i class="ph ph-recycle"></i> <span data-i18n="navWaste">Crop Waste Exchange</span></h1>
+                    <p data-i18n="wasteSubtitle">Connect with other farmers to exchange crop waste for composting, animal feed or biofuel.</p>
+                </header>
+                <div class="waste-exchange-grid">
+                    <!-- Post a Listing -->
+                    <div class="waste-form-card">
+                        <h3><i class="ph ph-plus-circle"></i> <span data-i18n="listCropWaste">List Your Crop Waste</span></h3>
+                        <div class="form-group">
+                            <label data-i18n="wasteTypeLabel">Waste Type</label>
+                            <select id="we-type">
+                                <option value="" data-i18n="selectWasteType">Select Waste Type</option>
+                                <option value="Paddy Straw" data-i18n="paddyStraw">Paddy Straw</option>
+                                <option value="Wheat Straw" data-i18n="wheatStraw">Wheat Straw</option>
+                                <option value="Sugarcane Bagasse" data-i18n="sugarcaneBagasse">Sugarcane Bagasse</option>
+                                <option value="Cotton Stalks" data-i18n="cottonStalks">Cotton Stalks</option>
+                                <option value="Corn Cobs" data-i18n="cornCobs">Corn Cobs</option>
+                                <option value="Vegetable Waste" data-i18n="vegetableWaste">Vegetable Waste</option>
+                                <option value="Other" data-i18n="otherOption">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="quantityLabel">Quantity</label>
+                            <input type="text" id="we-quantity" placeholder="e.g. 50 Quintals" data-i18n-placeholder="quantityExample">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="locationDistrictState">Location (District/State)</label>
+                            <input type="text" id="we-location" placeholder="e.g. Ludhiana, Punjab" data-i18n-placeholder="locationExample">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="contactNumber">Contact Number</label>
+                            <input type="text" id="we-contact" placeholder="Your mobile number" data-i18n-placeholder="mobilePlaceholder">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="proposedUse">Proposed Use</label>
+                            <select id="we-use">
+                                <option value="Any" data-i18n="anyUse">Any Use</option>
+                                <option value="Composting" data-i18n="composting">Composting</option>
+                                <option value="Animal Feed" data-i18n="animalFeed">Animal Feed</option>
+                                <option value="Biofuel" data-i18n="biofuel">Biofuel</option>
+                                <option value="Paper Making" data-i18n="paperMaking">Paper Making</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" id="we-post-btn" style="width:100%; justify-content:center;">
+                            <i class="ph-bold ph-paper-plane-right"></i> <span data-i18n="postListing">Post Listing</span>
+                        </button>
+                        <div id="we-success" style="display:none; margin-top:0.5rem;" class="success-msg" data-i18n="listingPosted">✅ Listing posted successfully!</div>
+                    </div>
+                    <!-- Listings Board -->
+                    <div class="waste-listings-card">
+                        <h3><i class="ph ph-list-bullets"></i> <span data-i18n="availableListings">Available Listings</span> <button id="we-refresh-btn" class="btn-icon" title="Refresh" data-i18n-title="refresh"><i class="ph ph-arrow-clockwise"></i></button></h3>
+                        <div id="we-listings"><div class="loader-container" style="display:flex;"><div class="spinner"></div><p data-i18n="loadingListings">Loading listings...</p></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SOIL HEALTH SECTION ========== -->
+            <div id="soil-health-section" class="tab-section" style="display: none;">
+                <header>
+                    <h1><i class="ph ph-mountains"></i> <span data-i18n="soilAnalyzerTitle">Soil Health Analyzer</span></h1>
+                    <p data-i18n="soilAnalyzerSubtitle">Enter your soil test results to get personalized fertilizer recommendations and crop suitability analysis.</p>
+                </header>
+                <div class="new-feature-container">
+                    <div class="new-feature-form">
+                        <h3 data-i18n="soilInformation">Soil Information</h3>
+                        <div class="form-group">
+                            <label data-i18n="soilTypeRequired">Soil Type *</label>
+                            <select id="sh-soil-type">
+                                <option value="" data-i18n="selectSoilType">Select Soil Type</option>
+                                <option value="Loamy" data-i18n="loamy">Loamy</option>
+                                <option value="Sandy" data-i18n="sandy">Sandy</option>
+                                <option value="Clayey" data-i18n="clayey">Clayey</option>
+                                <option value="Silty" data-i18n="silty">Silty</option>
+                                <option value="Peaty" data-i18n="peaty">Peaty</option>
+                                <option value="Chalky" data-i18n="chalky">Chalky</option>
+                                <option value="Black Cotton" data-i18n="blackCottonSoil">Black Cotton Soil</option>
+                                <option value="Red Laterite" data-i18n="redLaterite">Red Laterite</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="locationState">Location/State</label>
+                            <input type="text" id="sh-location" placeholder="e.g. Punjab, Maharashtra" data-i18n-placeholder="locationStateExample">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="phOptional">pH Level (optional)</label>
+                            <input type="number" id="sh-ph" placeholder="e.g. 6.5" data-i18n-placeholder="phExample" min="0" max="14" step="0.1">
+                        </div>
+                    </div>
+                    <div class="new-feature-form">
+                        <h3 data-i18n="npkResultsOptional">NPK Test Results (optional)</h3>
+                        <div class="form-group">
+                            <label data-i18n="nitrogenLabel">Nitrogen (N) kg/ha</label>
+                            <input type="number" id="sh-nitrogen" placeholder="e.g. 180" data-i18n-placeholder="nitrogenExample" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="phosphorusLabel">Phosphorus (P) kg/ha</label>
+                            <input type="number" id="sh-phosphorus" placeholder="e.g. 12" data-i18n-placeholder="phosphorusExample" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="potassiumLabel">Potassium (K) kg/ha</label>
+                            <input type="number" id="sh-potassium" placeholder="e.g. 150" data-i18n-placeholder="potassiumExample" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="organicMatterLabel">Organic Matter (%)</label>
+                            <input type="number" id="sh-organic" placeholder="e.g. 1.2" data-i18n-placeholder="organicMatterExample" min="0" max="100" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" id="sh-analyze-btn" style="width:100%; justify-content:center; margin-top:1rem;">
+                    <i class="ph-bold ph-magnifying-glass"></i> <span data-i18n="analyzeSoil">Analyze Soil Health</span>
+                </button>
+                <div class="loader-container" id="sh-loader" style="display:none;"><div class="spinner"></div><p data-i18n="loadingSoil">Analyzing soil composition...</p></div>
+                <div id="sh-results" style="display:none;">
+                    <div class="ai-result-card" id="sh-report"></div>
+                </div>
+            </div>
+
+            <!-- Global Developer Credits -->
+            <div class="developer-credits global-credits">
+        
+              <div class="credit-card">
+        <div class="credit-avatar-wrapper">
+            <div class="credit-avatar male">👨‍💻</div>
+            <div class="credit-avatar male" style="margin-left: -15px;">👨‍💻</div>
+        </div>
+        <div class="credit-details">
+            <p class="credit-role" data-i18n="creditDeveloped">Developed by</p>
+            <h4>Garvit Yadav & Nishant Yadav</h4>
+        </div>
+    </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Markdown Parser for AI Responses -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- html2pdf for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

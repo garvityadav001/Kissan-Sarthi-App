@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+venv/
+env/
+.DS_Store
+
+.venv/
+.env.*
+!.env.example
+*.keras
+*.zip
+*.log
+waste_listings.json
+.ipynb_checkpoints/
